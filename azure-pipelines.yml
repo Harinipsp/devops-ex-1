@@ -3,9 +3,6 @@ trigger:
 
 pool:
   name: LocalPool
-  demands:
-  - agent.name -equals LAPTOP-ED176JP5
-
 steps:
 - checkout: self
 - task: Maven@4
