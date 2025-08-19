@@ -10,7 +10,7 @@ steps:
     mavenPomFile: 'BMI-Calculator/pom.xml'
     goals: 'clean install'
     javaHomeOption: 'Path'
-    jdkDirectory: 'C:/Program Files/Java/jdk-17.0.8'
+    jdkDirectory: 'C:/Program Files/Java/jdk-17'
     mavenVersionOption: 'Default'
 
 - task: PublishPipelineArtifact@1
