@@ -1,22 +1,27 @@
-# Maven
-# Build your Java project and run tests with Apache Maven.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/java
+# Build Java project with Maven and publish artifact
+# Docs: https://docs.microsoft.com/azure/devops/pipelines/languages/java
 
 trigger:
 - main
 
 pool:
-  vmImage: ubuntu-latest
+  name: LocalPool   # Self-hosted pool name
+  demands:
+  - agent.name -equals LAPTOP-ED176JP5
 
 steps:
 - task: Maven@3
   inputs:
-    mavenPomFile: 'pom.xml'
-    mavenOptions: '-Xmx3072m'
-    javaHomeOption: 'JDKVersion'
-    jdkVersionOption: '1.11'
-    jdkArchitectureOption: 'x64'
-    publishJUnitResults: true
-    testResultsFiles: '**/surefire-reports/TEST-*.xml'
-    goals: 'package'
+    mavenPomFile: 'BMI-Calculator/pom.xml'
+    goals: 'clean install'
+    javaHomeOption: 'Path'
+    jdkDirectory: 'C:/Program Files/Java/jdk-17.0.8'
+    mavenVersionOption: 'Default'
+
+# Publish JAR as artifact
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish build artifact'
+  inputs:
+    targetPath: '$(System.DefaultWorkingDirectory)/BMI-Calculator/target'
+    artifact: 'maven-build'
+    publishLocation: 'pipeline'
